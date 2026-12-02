@@ -1,106 +1,230 @@
-<!DOCTYPE html> 
-<html lang="es"> 
-<head> 
-  <meta charset="UTF-8"> 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Адаптация под мобильные экраны -->
-  <title>Lista de Huéspedes - Hotel Fundaula</title> <!-- Заголовок вкладки браузера (скриншот №6) -->
-  <link rel="stylesheet" href="styles.css"> <!-- Подключаем общий файл стилей -->
-</head> 
-<body> 
-  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a> <!-- Скрытая ссылка для перехода с клавиатуры к main -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Huéspedes - Hotel Fundaula</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .subpage { display: none; }
+    .subpage:target { display: block; }
+    .subpage:target ~ .subpage-default { display: none; }
+  </style>
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
 
-  <header class="site-header"> <!-- Семантическая шапка сайта -->
-    <div class="header-container"> <!-- Flex-контейнер шапки -->
-      <a href="menu.html" class="brand"> <!-- Ссылка-логотип в главное меню -->
-        <svg class="brand__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <!-- Иконка отеля -->
-          <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/> <!-- Контур здания -->
-        </svg> <!-- Конец иконки -->
-        <span>HOTEL FUNDAULA</span> <!-- Название отеля -->
-      </a> <!-- Конец блока логотипа -->
-      <nav class="main-nav" aria-label="Navegación principal"> <!-- Панель навигации -->
-        <ul class="main-nav__list"> <!-- Список ссылок -->
-          <li><a href="habitaciones.html" class="main-nav__link">Habitaciones</a></li> <!-- Номера -->
-          <li><a href="huespedes.html" class="main-nav__link main-nav__link--active" aria-current="page">Huéspedes</a></li> <!-- Текущая активная вкладка -->
-          <li><a href="incidencias.html" class="main-nav__link">Incidencias</a></li> <!-- Инциденты -->
-          <li><a href="reservas.html" class="main-nav__link">Reservas</a></li> <!-- Бронирования -->
-        </ul> <!-- Конец списка -->
-      </nav> <!-- Конец навигации -->
-      <div class="user-bar"> <!-- Блок пользователя -->
-        <span class="user-bar__info"><strong>daniH</strong></span> <!-- Текущий пользователь -->
-        <a href="index.html" class="btn btn--outline-light">Cerrar sesión</a> <!-- Выход -->
-      </div> <!-- Конец user-bar -->
-    </div> <!-- Конец контейнера шапки -->
-  </header> <!-- Конец шапки -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="menu.html" class="brand">
+        <svg class="brand__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/>
+        </svg>
+        <span>HOTEL FUNDAULA</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="main-nav__list">
+          <li><a href="habitaciones.html" class="main-nav__link">Habitaciones</a></li>
+          <li><a href="huespedes.html" class="main-nav__link main-nav__link--active" aria-current="page">Huéspedes</a></li>
+          <li><a href="incidencias.html" class="main-nav__link">Incidencias</a></li>
+          <li><a href="reservas.html" class="main-nav__link">Reservas</a></li>
+        </ul>
+      </nav>
+      <div class="user-bar">
+        <span class="user-bar__info"><strong>daniH</strong></span>
+        <a href="index.html" class="btn btn--outline-light">Cerrar sesión</a>
+      </div>
+    </div>
+  </header>
 
-  <main id="contenido-principal" class="main-content"> <!-- Основной контент -->
-    <div class="page-header"> <!-- Верхняя строка раздела -->
-      <h1 class="page-title">Lista de Huéspedes</h1> <!-- Заголовок страницы (скриншот №6) -->
-      <a href="nuevo-huesped.html" class="btn btn--accent">+ Nuevo huésped</a> <!-- Кнопка создания нового гостя -->
-    </div> <!-- Конец page-header -->
+  <main id="contenido-principal" class="main-content">
 
-    <div id="error-eliminar" class="alert alert--error alert--target" role="alert"> <!-- Стилизованный блок ошибки (скриншот №12); открывается по #error-eliminar без JS -->
-      <div class="alert__content"> <!-- Обёртка текста ошибки -->
-        <span>Error al eliminar, existen reservas pendientes asociadas a este huésped. Por favor cierre primero dichas reservas antes de borrar el huésped.</span> <!-- Точный текст ошибки со скриншота №12 -->
-      </div> <!-- Конец alert__content -->
-      <a href="#" class="alert__close" aria-label="Cerrar error">&times;</a> <!-- Крестик, сбрасывающий #якорь и скрывающий уведомление -->
-    </div> <!-- Конец блока ошибки -->
+    <!-- ===== ФОРМА ГОСТЯ ID 1 (Fulanito) ===== -->
+    <section id="huesped-1" class="subpage">
+      <div class="form-card">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Formulario Huésped</h1>
+            <p class="page-subtitle">Huésped #1 &mdash; Fulanito Perez Martin</p>
+          </div>
+        </div>
+        <form action="huespedes.html" method="get" class="form-grid">
+          <div class="form-group">
+            <label for="nom-1" class="form-label">Nombre del huésped:</label>
+            <input type="text" id="nom-1" name="nombreHuesped" class="form-control" value="Fulanito">
+          </div>
+          <div class="form-group">
+            <label for="ape-1" class="form-label">Apellidos del huésped:</label>
+            <input type="text" id="ape-1" name="apellidosHuesped" class="form-control" value="Perez Martin">
+          </div>
+          <div class="form-group form-group--full">
+            <label for="dir-1" class="form-label">Dirección del huésped:</label>
+            <input type="text" id="dir-1" name="direccionHuesped" class="form-control" placeholder="No especificado">
+          </div>
+          <div class="form-group">
+            <label for="tel-1" class="form-label">Teléfono del huésped:</label>
+            <input type="tel" id="tel-1" name="telefonoHuesped" class="form-control" placeholder="No especificado">
+          </div>
+          <div class="form-group">
+            <label for="ema-1" class="form-label">Email del huésped:</label>
+            <input type="email" id="ema-1" name="emailHuesped" class="form-control" placeholder="No especificado (opcional)">
+          </div>
+          <div class="form-actions form-group--full">
+            <a href="#" class="btn btn--secondary">Volver</a>
+            <button type="submit" class="btn btn--primary">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </section>
 
-    <div class="table-wrapper"> <!-- Карточка-обёртка таблицы -->
-      <table class="data-table"> <!-- Таблица гостей -->
-        <thead> <!-- Шапка таблицы -->
-          <tr> <!-- Строка заголовков -->
-            <th scope="col">ID del huésped</th> <!-- Столбец ID гостя -->
-            <th scope="col">Nombre del huésped</th> <!-- Столбец имени -->
-            <th scope="col">Apellidos del huésped</th> <!-- Столбец фамилии -->
-            <th scope="col">Acciones</th> <!-- Столбец действий -->
-          </tr> <!-- Конец строки заголовков -->
-        </thead> <!-- Конец шапки таблицы -->
-        <tbody> <!-- Строки данных (все 3 гостя со скриншота №6) -->
-          <tr> <!-- Гость ID 1 -->
-            <td data-label="ID del huésped">1</td> <!-- ID -->
-            <td data-label="Nombre del huésped">Fulanito</td> <!-- Имя -->
-            <td data-label="Apellidos del huésped">Perez Martin</td> <!-- Фамилия -->
-            <td data-label="Acciones"> <!-- Ячейка действий -->
-              <div class="table-actions"> <!-- Обёртка кнопок -->
-                <a href="nuevo-huesped.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
-                <a href="nuevo-huesped.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
-                <a href="#error-eliminar" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- При клике имитирует ошибку удаления со скриншота №12 -->
-              </div> <!-- Конец table-actions -->
-            </td> <!-- Конец ячейки действий -->
-          </tr> <!-- Конец строки ID 1 -->
-          <tr> <!-- Гость ID 3 -->
-            <td data-label="ID del huésped">3</td> <!-- ID -->
-            <td data-label="Nombre del huésped">Sotanito</td> <!-- Имя -->
-            <td data-label="Apellidos del huésped">Lopez Hernandez</td> <!-- Фамилия -->
-            <td data-label="Acciones"> <!-- Ячейка действий -->
-              <div class="table-actions"> <!-- Обёртка кнопок -->
-                <a href="nuevo-huesped.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
-                <a href="nuevo-huesped.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
-                <a href="#error-eliminar" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- При клике показывает блок ошибки -->
-              </div> <!-- Конец table-actions -->
-            </td> <!-- Конец ячейки действий -->
-          </tr> <!-- Конец строки ID 3 -->
-          <tr> <!-- Гость ID 4 -->
-            <td data-label="ID del huésped">4</td> <!-- ID -->
-            <td data-label="Nombre del huésped">Menganita</td> <!-- Имя -->
-            <td data-label="Apellidos del huésped">Smith Reverte</td> <!-- Фамилия -->
-            <td data-label="Acciones"> <!-- Ячейка действий -->
-              <div class="table-actions"> <!-- Обёртка кнопок -->
-                <a href="nuevo-huesped.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
-                <a href="nuevo-huesped.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
-                <a href="#error-eliminar" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- При клике показывает блок ошибки -->
-              </div> <!-- Конец table-actions -->
-            </td> <!-- Конец ячейки действий -->
-          </tr> <!-- Конец строки ID 4 -->
-        </tbody> <!-- Конец тела таблицы -->
-      </table> <!-- Конец таблицы -->
-    </div> <!-- Конец table-wrapper -->
+    <!-- ===== ФОРМА ГОСТЯ ID 3 (Sotanito) ===== -->
+    <section id="huesped-3" class="subpage">
+      <div class="form-card">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Formulario Huésped</h1>
+            <p class="page-subtitle">Huésped #3 &mdash; Sotanito Lopez Hernandez</p>
+          </div>
+        </div>
+        <form action="huespedes.html" method="get" class="form-grid">
+          <div class="form-group">
+            <label for="nom-3" class="form-label">Nombre del huésped:</label>
+            <input type="text" id="nom-3" name="nombreHuesped" class="form-control" value="Sotanito">
+          </div>
+          <div class="form-group">
+            <label for="ape-3" class="form-label">Apellidos del huésped:</label>
+            <input type="text" id="ape-3" name="apellidosHuesped" class="form-control" value="Lopez Hernandez">
+          </div>
+          <div class="form-group form-group--full">
+            <label for="dir-3" class="form-label">Dirección del huésped:</label>
+            <input type="text" id="dir-3" name="direccionHuesped" class="form-control" placeholder="No especificado">
+          </div>
+          <div class="form-group">
+            <label for="tel-3" class="form-label">Teléfono del huésped:</label>
+            <input type="tel" id="tel-3" name="telefonoHuesped" class="form-control" placeholder="No especificado">
+          </div>
+          <div class="form-group">
+            <label for="ema-3" class="form-label">Email del huésped:</label>
+            <input type="email" id="ema-3" name="emailHuesped" class="form-control" placeholder="No especificado (opcional)">
+          </div>
+          <div class="form-actions form-group--full">
+            <a href="#" class="btn btn--secondary">Volver</a>
+            <button type="submit" class="btn btn--primary">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </section>
 
-    <div class="page-footer-actions"> <!-- Нижний блок кнопок -->
-      <a href="menu.html" class="btn btn--secondary">Volver al menú principal</a> <!-- Возврат в главное меню -->
-    </div> <!-- Конец page-footer-actions -->
-  </main> <!-- Конец основного контента -->
+    <!-- ===== ФОРМА ГОСТЯ ID 4 (Menganita) ===== -->
+    <section id="huesped-4" class="subpage">
+      <div class="form-card">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Formulario Huésped</h1>
+            <p class="page-subtitle">Huésped #4 &mdash; Menganita Smith Reverte</p>
+          </div>
+        </div>
+        <form action="huespedes.html" method="get" class="form-grid">
+          <div class="form-group">
+            <label for="nom-4" class="form-label">Nombre del huésped:</label>
+            <input type="text" id="nom-4" name="nombreHuesped" class="form-control" value="Menganita">
+          </div>
+          <div class="form-group">
+            <label for="ape-4" class="form-label">Apellidos del huésped:</label>
+            <input type="text" id="ape-4" name="apellidosHuesped" class="form-control" value="Smith Reverte">
+          </div>
+          <div class="form-group form-group--full">
+            <label for="dir-4" class="form-label">Dirección del huésped:</label>
+            <input type="text" id="dir-4" name="direccionHuesped" class="form-control" placeholder="No especificado">
+          </div>
+          <div class="form-group">
+            <label for="tel-4" class="form-label">Teléfono del huésped:</label>
+            <input type="tel" id="tel-4" name="telefonoHuesped" class="form-control" placeholder="No especificado">
+          </div>
+          <div class="form-group">
+            <label for="ema-4" class="form-label">Email del huésped:</label>
+            <input type="email" id="ema-4" name="emailHuesped" class="form-control" placeholder="No especificado (opcional)">
+          </div>
+          <div class="form-actions form-group--full">
+            <a href="#" class="btn btn--secondary">Volver</a>
+            <button type="submit" class="btn btn--primary">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </section>
 
-  <footer class="site-footer">Hotel Fundaula &middot; Sistema de Gestión Hotelera</footer> <!-- Подвал сайта -->
+    <!-- ===== ОСНОВНАЯ ТАБЛИЦА ГОСТЕЙ ===== -->
+    <section class="subpage-default">
+      <div class="page-header">
+        <h1 class="page-title">Lista de Huéspedes</h1>
+        <a href="nuevo-huesped.html" class="btn btn--accent">+ Nuevo huésped</a>
+      </div>
+
+      <div id="error-eliminar" class="alert alert--error alert--target" role="alert">
+        <div class="alert__content">
+          <span>Error al eliminar, existen reservas pendientes asociadas a este huésped. Por favor cierre primero dichas reservas antes de borrar el huésped.</span>
+        </div>
+        <a href="#" class="alert__close" aria-label="Cerrar error">&times;</a>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">ID del huésped</th>
+              <th scope="col">Nombre del huésped</th>
+              <th scope="col">Apellidos del huésped</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="ID del huésped">1</td>
+              <td data-label="Nombre del huésped">Fulanito</td>
+              <td data-label="Apellidos del huésped">Perez Martin</td>
+              <td data-label="Acciones">
+                <div class="table-actions">
+                  <a href="#huesped-1" class="btn btn--secondary btn--sm">Ver</a>
+                  <a href="#huesped-1" class="btn btn--secondary btn--sm">Editar</a>
+                  <a href="#error-eliminar" class="btn btn--danger-outline btn--sm">Eliminar</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="ID del huésped">3</td>
+              <td data-label="Nombre del huésped">Sotanito</td>
+              <td data-label="Apellidos del huésped">Lopez Hernandez</td>
+              <td data-label="Acciones">
+                <div class="table-actions">
+                  <a href="#huesped-3" class="btn btn--secondary btn--sm">Ver</a>
+                  <a href="#huesped-3" class="btn btn--secondary btn--sm">Editar</a>
+                  <a href="#error-eliminar" class="btn btn--danger-outline btn--sm">Eliminar</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="ID del huésped">4</td>
+              <td data-label="Nombre del huésped">Menganita</td>
+              <td data-label="Apellidos del huésped">Smith Reverte</td>
+              <td data-label="Acciones">
+                <div class="table-actions">
+                  <a href="#huesped-4" class="btn btn--secondary btn--sm">Ver</a>
+                  <a href="#huesped-4" class="btn btn--secondary btn--sm">Editar</a>
+                  <a href="#error-eliminar" class="btn btn--danger-outline btn--sm">Eliminar</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="page-footer-actions">
+        <a href="menu.html" class="btn btn--secondary">Volver al menú principal</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">Hotel Fundaula &middot; Sistema de Gestión Hotelera</footer>
 </body>
-</html> 
+</html>

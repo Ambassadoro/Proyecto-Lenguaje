@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario Habitación - Hotel Fundaula</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="header-container">
+      <a href="menu.html" class="brand">
+        <svg class="brand__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/>
+        </svg>
+        <span>HOTEL FUNDAULA</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="main-nav__list">
+          <li><a href="habitaciones.html" class="main-nav__link main-nav__link--active">Habitaciones</a></li>
+          <li><a href="huespedes.html" class="main-nav__link">Huéspedes</a></li>
+          <li><a href="incidencias.html" class="main-nav__link">Incidencias</a></li>
+          <li><a href="reservas.html" class="main-nav__link">Reservas</a></li>
+        </ul>
+      </nav>
+      <div class="user-bar">
+        <span class="user-bar__info"><strong>daniH</strong></span>
+        <a href="index.html" class="btn btn--outline-light">Cerrar sesión</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="main-content">
+    <div class="form-card">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Formulario Habitación</h1>
+          <p class="page-subtitle">Nueva Habitación</p>
+        </div>
+      </div>
+
+      <form action="habitaciones.html" method="get" class="form-grid">
+        <div class="form-group">
+          <label for="numeroHabitacion" class="form-label">Número de la habitación:</label>
+          <input type="text" id="numeroHabitacion" name="numeroHabitacion" class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label for="tipoHabitacion" class="form-label">Tipo de la habitación:</label>
+          <select id="tipoHabitacion" name="tipoHabitacion" class="form-control">
+            <option value="Individual">Individual</option>
+            <option value="Doble">Doble</option>
+            <option value="Suite">Suite</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="precioHabitacion" class="form-label">Precio de la habitación:</label>
+          <input type="number" id="precioHabitacion" name="precioHabitacion" class="form-control" step="0.01" min="0">
+        </div>
+
+        <div class="form-group">
+          <label for="disponibilidadHabitacion" class="form-label">Disponibilidad de la habitación:</label>
+          <select id="disponibilidadHabitacion" name="disponibilidadHabitacion" class="form-control">
+            <option value="disponible">disponible</option>
+            <option value="ocupada">ocupada</option>
+            <option value="limpieza">limpieza</option>
+            <option value="mantenimiento">mantenimiento</option>
+          </select>
+        </div>
+
+        <div class="form-group form-group--full">
+          <label for="orientacionHabitacion" class="form-label">Orientación de la habitación:</label>
+          <select id="orientacionHabitacion" name="orientacionHabitacion" class="form-control">
+            <option value="Interior">Interior</option>
+            <option value="Exterior">Exterior</option>
+          </select>
+        </div>
+
+        <div class="form-actions form-group--full">
+          <a href="habitaciones.html" class="btn btn--secondary">Volver</a>
+          <button type="submit" class="btn btn--primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">Hotel Fundaula &middot; Sistema de Gestión Hotelera</footer>
+</body>
+</html>

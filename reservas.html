@@ -1,141 +1,230 @@
-<!DOCTYPE html> 
-<html lang="es"> 
-<head> 
-  <meta charset="UTF-8"> 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Адаптация ширины под мобильные устройства -->
-  <title>Reservas - Hotel Fundaula</title> <!-- Заголовок вкладки браузера (скриншот №3) -->
-  <link rel="stylesheet" href="styles.css"> <!-- Подключаем общий файл стилей styles.css -->
-</head> 
-<body> 
-  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a> <!-- Скрытая ссылка для клавиатурной навигации (видна по Tab) -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservas - Hotel Fundaula</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .subpage { display: none; }
+    .subpage:target { display: block; }
+    .subpage:target ~ .subpage-default { display: none; }
+  </style>
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
 
-  <header class="site-header"> <!-- Семантическая шапка сайта -->
-    <div class="header-container"> <!-- Flex-контейнер шапки -->
-      <a href="menu.html" class="brand"> <!-- Ссылка-логотип в главное меню -->
-        <svg class="brand__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <!-- Иконка отеля -->
-          <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/> <!-- Контур здания -->
-        </svg> <!-- Конец иконки -->
-        <span>HOTEL FUNDAULA</span> <!-- Название отеля -->
-      </a> <!-- Конец блока логотипа -->
-      <nav class="main-nav" aria-label="Navegación principal"> <!-- Блок главной навигации -->
-        <ul class="main-nav__list"> <!-- Список ссылок меню -->
-          <li><a href="habitaciones.html" class="main-nav__link">Habitaciones</a></li> <!-- Раздел номеров -->
-          <li><a href="huespedes.html" class="main-nav__link">Huéspedes</a></li> <!-- Раздел гостей -->
-          <li><a href="incidencias.html" class="main-nav__link">Incidencias</a></li> <!-- Раздел инцидентов -->
-          <li><a href="reservas.html" class="main-nav__link main-nav__link--active" aria-current="page">Reservas</a></li> <!-- Активная вкладка; aria-current="page" сообщает скринридеру, что мы на этой странице -->
-        </ul> <!-- Конец списка -->
-      </nav> <!-- Конец навигации -->
-      <div class="user-bar"> <!-- Блок пользователя -->
-        <span class="user-bar__info"><strong>daniH</strong></span> <!-- Имя сотрудника -->
-        <a href="index.html" class="btn btn--outline-light">Cerrar sesión</a> <!-- Кнопка выхода -->
-      </div> <!-- Конец user-bar -->
-    </div> <!-- Конец контейнера шапки -->
-  </header> <!-- Конец шапки -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="menu.html" class="brand">
+        <svg class="brand__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/>
+        </svg>
+        <span>HOTEL FUNDAULA</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="main-nav__list">
+          <li><a href="habitaciones.html" class="main-nav__link">Habitaciones</a></li>
+          <li><a href="huespedes.html" class="main-nav__link">Huéspedes</a></li>
+          <li><a href="incidencias.html" class="main-nav__link">Incidencias</a></li>
+          <li><a href="reservas.html" class="main-nav__link main-nav__link--active" aria-current="page">Reservas</a></li>
+        </ul>
+      </nav>
+      <div class="user-bar">
+        <span class="user-bar__info"><strong>daniH</strong></span>
+        <a href="index.html" class="btn btn--outline-light">Cerrar sesión</a>
+      </div>
+    </div>
+  </header>
 
-  <main id="contenido-principal" class="main-content"> <!-- Основное содержимое (якорь для skip-link) -->
-    <div class="page-header"> <!-- Верхняя строка раздела: заголовок слева, кнопка справа -->
-      <h1 class="page-title">Lista de Reservas</h1> <!-- Главный заголовок страницы (скриншот №3) -->
-      <a href="nueva-reserva.html" class="btn btn--accent">+ Nueva reserva</a> <!-- Янтарная кнопка перехода к форме новой брони -->
-    </div> <!-- Конец page-header -->
+  <main id="contenido-principal" class="main-content">
 
-    <div class="table-wrapper"> <!-- Белая карточка-обёртка для таблицы (даёт скругления, тень и горизонтальный скролл при необходимости) -->
-      <table class="data-table"> <!-- Семантическая таблица данных -->
-        <thead> <!-- Шапка таблицы (на экране <900px скрывается для превращения строк в карточки) -->
-          <tr> <!-- Строка заголовков -->
-            <th scope="col">Id de la reserva</th> <!-- scope="col" связывает заголовок со всем столбцом ниже -->
-            <th scope="col">Id de la habitación</th> <!-- Заголовок столбца ID комнаты -->
-            <th scope="col">Fecha de entrada</th> <!-- Заголовок даты заезда -->
-            <th scope="col">Fecha de salida</th> <!-- Заголовок даты выезда -->
-            <th scope="col">Id del huésped</th> <!-- Заголовок ID гостя -->
-            <th scope="col">Tipo de pensión</th> <!-- Заголовок типа питания -->
-            <th scope="col">Estado de la reserva</th> <!-- Заголовок статуса брони -->
-            <th scope="col">Número de huéspedes</th> <!-- Заголовок количества гостей -->
-            <th scope="col">Observaciones</th> <!-- Заголовок примечаний -->
-            <th scope="col">Acciones</th> <!-- Заголовок кнопок действий -->
-          </tr> <!-- Конец строки заголовков -->
-        </thead> <!-- Конец шапки таблицы -->
-        <tbody> <!-- Основное тело таблицы со строками данных (все 4 строки со скриншота №3) -->
-          <tr> <!-- Строка брони №1 -->
-            <td data-label="Id de la reserva">1</td> <!-- data-label используется CSS на телефоне для подписи значения слева -->
-            <td data-label="Id de la habitación">1</td> <!-- ID комнаты -->
-            <td data-label="Fecha de entrada"><time datetime="2026-06-01">2026-06-01</time></td> <!-- Тег time хранит точную дату; убрали сырые нули 00:00:00.0 -->
-            <td data-label="Fecha de salida"><time datetime="2026-06-05">2026-06-05</time></td> <!-- Дата выезда -->
-            <td data-label="Id del huésped">1</td> <!-- ID гостя (Fulanito) -->
-            <td data-label="Tipo de pensión">ALOJAMIENTO</td> <!-- Тип питания -->
-            <td data-label="Estado de la reserva"><span class="badge badge--green">CONFIRMADA</span></td> <!-- Зелёный бейдж подтверждённой брони -->
-            <td data-label="Número de huéspedes">1</td> <!-- Количество гостей -->
-            <td data-label="Observaciones">Quiere una habitación individual.</td> <!-- Комментарий -->
-            <td data-label="Acciones"> <!-- Ячейка с кнопками управления -->
-              <div class="table-actions"> <!-- Flex-обёртка, чтобы кнопки не слипались друг с другом -->
-                <a href="nueva-reserva.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Маленькая кнопка просмотра -->
-                <a href="nueva-reserva.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Маленькая кнопка редактирования -->
-                <a href="#reservas" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Отдельная красноватая кнопка удаления (защита от случайного клика) -->
-              </div> <!-- Конец table-actions -->
-            </td> <!-- Конец ячейки действий -->
-          </tr> <!-- Конец строки №1 -->
-          <tr> <!-- Строка брони №3 -->
-            <td data-label="Id de la reserva">3</td> <!-- ID брони -->
-            <td data-label="Id de la habitación">4</td> <!-- ID комнаты -->
-            <td data-label="Fecha de entrada"><time datetime="2026-07-01">2026-07-01</time></td> <!-- Дата заезда -->
-            <td data-label="Fecha de salida"><time datetime="2026-07-10">2026-07-10</time></td> <!-- Дата выезда -->
-            <td data-label="Id del huésped">3</td> <!-- ID гостя (Sotanito) -->
-            <td data-label="Tipo de pensión">COMPLETA</td> <!-- Полный пансион -->
-            <td data-label="Estado de la reserva"><span class="badge badge--amber">PENDIENTE</span></td> <!-- Жёлтый/янтарный бейдж ожидания -->
-            <td data-label="Número de huéspedes">2</td> <!-- Количество гостей -->
-            <td data-label="Observaciones">Cliente VIP. Quiere check-in posterior.</td> <!-- Примечание (исправлена опечатка chek-in) -->
-            <td data-label="Acciones"> <!-- Ячейка действий -->
-              <div class="table-actions"> <!-- Обёртка кнопок -->
-                <a href="nueva-reserva.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
-                <a href="nueva-reserva.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
-                <a href="#reservas" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
-              </div> <!-- Конец table-actions -->
-            </td> <!-- Конец ячейки действий -->
-          </tr> <!-- Конец строки №3 -->
-          <tr> <!-- Строка брони №4 -->
-            <td data-label="Id de la reserva">4</td> <!-- ID брони -->
-            <td data-label="Id de la habitación">7</td> <!-- ID комнаты -->
-            <td data-label="Fecha de entrada"><time datetime="2026-06-20">2026-06-20</time></td> <!-- Дата заезда -->
-            <td data-label="Fecha de salida"><time datetime="2026-06-25">2026-06-25</time></td> <!-- Дата выезда -->
-            <td data-label="Id del huésped">4</td> <!-- ID гостя (Menganita) -->
-            <td data-label="Tipo de pensión">ALOJAMIENTO</td> <!-- Тип питания -->
-            <td data-label="Estado de la reserva"><span class="badge badge--green">CONFIRMADA</span></td> <!-- Зелёный бейдж -->
-            <td data-label="Número de huéspedes">1</td> <!-- Количество гостей -->
-            <td data-label="Observaciones">Quiere servicio de desayuno en cama</td> <!-- Примечание -->
-            <td data-label="Acciones"> <!-- Ячейка действий -->
-              <div class="table-actions"> <!-- Обёртка кнопок -->
-                <a href="nueva-reserva.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
-                <a href="nueva-reserva.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
-                <a href="#reservas" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
-              </div> <!-- Конец table-actions -->
-            </td> <!-- Конец ячейки действий -->
-          </tr> <!-- Конец строки №4 -->
-          <tr> <!-- Строка брони №5 -->
-            <td data-label="Id de la reserva">5</td> <!-- ID брони -->
-            <td data-label="Id de la habitación">3</td> <!-- ID комнаты -->
-            <td data-label="Fecha de entrada"><time datetime="2026-08-12">2026-08-12</time></td> <!-- Дата заезда -->
-            <td data-label="Fecha de salida"><time datetime="2026-08-19">2026-08-19</time></td> <!-- Дата выезда -->
-            <td data-label="Id del huésped">1</td> <!-- ID гостя (Fulanito) -->
-            <td data-label="Tipo de pensión">MEDIA</td> <!-- Полупансион -->
-            <td data-label="Estado de la reserva"><span class="badge badge--red">CANCELADA</span></td> <!-- Красный бейдж отменённой брони -->
-            <td data-label="Número de huéspedes">2</td> <!-- Количество гостей -->
-            <td data-label="Observaciones">Cancelada por motivos personales.</td> <!-- Примечание -->
-            <td data-label="Acciones"> <!-- Ячейка действий -->
-              <div class="table-actions"> <!-- Обёртка кнопок -->
-                <a href="nueva-reserva.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
-                <a href="nueva-reserva.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
-                <a href="#reservas" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
-              </div> <!-- Конец table-actions -->
-            </td> <!-- Конец ячейки действий -->
-          </tr> <!-- Конец строки №5 -->
-        </tbody> <!-- Конец тела таблицы -->
-      </table> <!-- Конец таблицы -->
-    </div> <!-- Конец обёртки table-wrapper -->
+    <!-- ===== БРОНЬ #1 ===== -->
+    <section id="res-1" class="subpage">
+      <div class="form-card">
+        <div class="page-header"><div><h1 class="page-title">Formulario Reserva</h1><p class="page-subtitle">Reserva #1</p></div></div>
+        <form action="reservas.html" method="get" class="form-grid">
+          <div class="form-group"><label for="res-hab-1" class="form-label">Id de la habitación:</label><select id="res-hab-1" class="form-control"><option value="1" selected>101</option><option value="2">102</option><option value="3">103</option><option value="4">201</option><option value="5">202</option><option value="6">203</option><option value="7">301</option></select></div>
+          <div class="form-group"><label for="res-hue-1" class="form-label">Id del huésped:</label><select id="res-hue-1" class="form-control"><option value="1" selected>1</option><option value="3">3</option><option value="4">4</option></select></div>
+          <div class="form-group"><label for="res-ent-1" class="form-label">Fecha de entrada:</label><input type="date" id="res-ent-1" class="form-control" value="2026-06-01"></div>
+          <div class="form-group"><label for="res-sal-1" class="form-label">Fecha de salida:</label><input type="date" id="res-sal-1" class="form-control" value="2026-06-05"></div>
+          <div class="form-group"><label for="res-pen-1" class="form-label">Tipo de pensión:</label><select id="res-pen-1" class="form-control"><option value="alojamiento" selected>alojamiento</option><option value="media">media</option><option value="completa">completa</option></select></div>
+          <div class="form-group"><label for="res-est-1" class="form-label">Estado de la reserva:</label><select id="res-est-1" class="form-control"><option value="pendiente">pendiente</option><option value="confirmada" selected>confirmada</option><option value="cancelada">cancelada</option></select></div>
+          <div class="form-group"><label for="res-num-1" class="form-label">Número de huéspedes:</label><input type="number" id="res-num-1" class="form-control" min="1" value="1"></div>
+          <div class="form-group form-group--full"><label for="res-obs-1" class="form-label">Observaciones:</label><input type="text" id="res-obs-1" class="form-control" value="Quiere una habitación individual."></div>
+          <div class="form-actions form-group--full"><a href="#" class="btn btn--secondary">Volver</a><button type="submit" class="btn btn--primary">Guardar</button></div>
+        </form>
+      </div>
+    </section>
 
-    <div class="page-footer-actions"> <!-- Нижний блок кнопок страницы -->
-      <a href="menu.html" class="btn btn--secondary">Volver al menú principal</a> <!-- Кнопка возврата в главное меню -->
-    </div> <!-- Конец page-footer-actions -->
-  </main> <!-- Конец основного контента -->
+    <!-- ===== БРОНЬ #3 ===== -->
+    <section id="res-3" class="subpage">
+      <div class="form-card">
+        <div class="page-header"><div><h1 class="page-title">Formulario Reserva</h1><p class="page-subtitle">Reserva #3</p></div></div>
+        <form action="reservas.html" method="get" class="form-grid">
+          <div class="form-group"><label for="res-hab-3" class="form-label">Id de la habitación:</label><select id="res-hab-3" class="form-control"><option value="1">101</option><option value="2">102</option><option value="3">103</option><option value="4" selected>201</option><option value="5">202</option><option value="6">203</option><option value="7">301</option></select></div>
+          <div class="form-group"><label for="res-hue-3" class="form-label">Id del huésped:</label><select id="res-hue-3" class="form-control"><option value="1">1</option><option value="3" selected>3</option><option value="4">4</option></select></div>
+          <div class="form-group"><label for="res-ent-3" class="form-label">Fecha de entrada:</label><input type="date" id="res-ent-3" class="form-control" value="2026-07-01"></div>
+          <div class="form-group"><label for="res-sal-3" class="form-label">Fecha de salida:</label><input type="date" id="res-sal-3" class="form-control" value="2026-07-10"></div>
+          <div class="form-group"><label for="res-pen-3" class="form-label">Tipo de pensión:</label><select id="res-pen-3" class="form-control"><option value="alojamiento">alojamiento</option><option value="media">media</option><option value="completa" selected>completa</option></select></div>
+          <div class="form-group"><label for="res-est-3" class="form-label">Estado de la reserva:</label><select id="res-est-3" class="form-control"><option value="pendiente" selected>pendiente</option><option value="confirmada">confirmada</option><option value="cancelada">cancelada</option></select></div>
+          <div class="form-group"><label for="res-num-3" class="form-label">Número de huéspedes:</label><input type="number" id="res-num-3" class="form-control" min="1" value="2"></div>
+          <div class="form-group form-group--full"><label for="res-obs-3" class="form-label">Observaciones:</label><input type="text" id="res-obs-3" class="form-control" value="Cliente VIP. Quiere check-in posterior."></div>
+          <div class="form-actions form-group--full"><a href="#" class="btn btn--secondary">Volver</a><button type="submit" class="btn btn--primary">Guardar</button></div>
+        </form>
+      </div>
+    </section>
 
-  <footer class="site-footer">Hotel Fundaula &middot; Sistema de Gestión Hotelera</footer> <!-- Подвал сайта -->
-</body> <!-- Конец тела страницы -->
-</html> <!-- Конец HTML-документа -->
+    <!-- ===== БРОНЬ #4 ===== -->
+    <section id="res-4" class="subpage">
+      <div class="form-card">
+        <div class="page-header"><div><h1 class="page-title">Formulario Reserva</h1><p class="page-subtitle">Reserva #4</p></div></div>
+        <form action="reservas.html" method="get" class="form-grid">
+          <div class="form-group"><label for="res-hab-4" class="form-label">Id de la habitación:</label><select id="res-hab-4" class="form-control"><option value="1">101</option><option value="2">102</option><option value="3">103</option><option value="4">201</option><option value="5">202</option><option value="6">203</option><option value="7" selected>301</option></select></div>
+          <div class="form-group"><label for="res-hue-4" class="form-label">Id del huésped:</label><select id="res-hue-4" class="form-control"><option value="1">1</option><option value="3">3</option><option value="4" selected>4</option></select></div>
+          <div class="form-group"><label for="res-ent-4" class="form-label">Fecha de entrada:</label><input type="date" id="res-ent-4" class="form-control" value="2026-06-20"></div>
+          <div class="form-group"><label for="res-sal-4" class="form-label">Fecha de salida:</label><input type="date" id="res-sal-4" class="form-control" value="2026-06-25"></div>
+          <div class="form-group"><label for="res-pen-4" class="form-label">Tipo de pensión:</label><select id="res-pen-4" class="form-control"><option value="alojamiento" selected>alojamiento</option><option value="media">media</option><option value="completa">completa</option></select></div>
+          <div class="form-group"><label for="res-est-4" class="form-label">Estado de la reserva:</label><select id="res-est-4" class="form-control"><option value="pendiente">pendiente</option><option value="confirmada" selected>confirmada</option><option value="cancelada">cancelada</option></select></div>
+          <div class="form-group"><label for="res-num-4" class="form-label">Número de huéspedes:</label><input type="number" id="res-num-4" class="form-control" min="1" value="1"></div>
+          <div class="form-group form-group--full"><label for="res-obs-4" class="form-label">Observaciones:</label><input type="text" id="res-obs-4" class="form-control" value="Quiere servicio de desayuno en cama"></div>
+          <div class="form-actions form-group--full"><a href="#" class="btn btn--secondary">Volver</a><button type="submit" class="btn btn--primary">Guardar</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== БРОНЬ #5 ===== -->
+    <section id="res-5" class="subpage">
+      <div class="form-card">
+        <div class="page-header"><div><h1 class="page-title">Formulario Reserva</h1><p class="page-subtitle">Reserva #5</p></div></div>
+        <form action="reservas.html" method="get" class="form-grid">
+          <div class="form-group"><label for="res-hab-5" class="form-label">Id de la habitación:</label><select id="res-hab-5" class="form-control"><option value="1">101</option><option value="2">102</option><option value="3" selected>103</option><option value="4">201</option><option value="5">202</option><option value="6">203</option><option value="7">301</option></select></div>
+          <div class="form-group"><label for="res-hue-5" class="form-label">Id del huésped:</label><select id="res-hue-5" class="form-control"><option value="1" selected>1</option><option value="3">3</option><option value="4">4</option></select></div>
+          <div class="form-group"><label for="res-ent-5" class="form-label">Fecha de entrada:</label><input type="date" id="res-ent-5" class="form-control" value="2026-08-12"></div>
+          <div class="form-group"><label for="res-sal-5" class="form-label">Fecha de salida:</label><input type="date" id="res-sal-5" class="form-control" value="2026-08-19"></div>
+          <div class="form-group"><label for="res-pen-5" class="form-label">Tipo de pensión:</label><select id="res-pen-5" class="form-control"><option value="alojamiento">alojamiento</option><option value="media" selected>media</option><option value="completa">completa</option></select></div>
+          <div class="form-group"><label for="res-est-5" class="form-label">Estado de la reserva:</label><select id="res-est-5" class="form-control"><option value="pendiente">pendiente</option><option value="confirmada">confirmada</option><option value="cancelada" selected>cancelada</option></select></div>
+          <div class="form-group"><label for="res-num-5" class="form-label">Número de huéspedes:</label><input type="number" id="res-num-5" class="form-control" min="1" value="2"></div>
+          <div class="form-group form-group--full"><label for="res-obs-5" class="form-label">Observaciones:</label><input type="text" id="res-obs-5" class="form-control" value="Cancelada por motivos personales."></div>
+          <div class="form-actions form-group--full"><a href="#" class="btn btn--secondary">Volver</a><button type="submit" class="btn btn--primary">Guardar</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== ОСНОВНАЯ ТАБЛИЦА БРОНИРОВАНИЙ ===== -->
+    <section class="subpage-default">
+      <div class="page-header">
+        <h1 class="page-title">Lista de Reservas</h1>
+        <a href="nueva-reserva.html" class="btn btn--accent">+ Nueva reserva</a>
+      </div>
+
+      <div id="error-eliminar" class="alert alert--error alert--target" role="alert">
+        <div class="alert__content">
+          <span>Error al eliminar: no se puede eliminar la reserva mientras esté vinculada a un huésped o habitación.</span>
+        </div>
+        <a href="#" class="alert__close" aria-label="Cerrar error">&times;</a>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Id de la reserva</th>
+              <th scope="col">Id de la habitación</th>
+              <th scope="col">Fecha de entrada</th>
+              <th scope="col">Fecha de salida</th>
+              <th scope="col">Id del huésped</th>
+              <th scope="col">Tipo de pensión</th>
+              <th scope="col">Estado de la reserva</th>
+              <th scope="col">Número de huéspedes</th>
+              <th scope="col">Observaciones</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Id de la reserva">1</td>
+              <td data-label="Id de la habitación">1</td>
+              <td data-label="Fecha de entrada"><time datetime="2026-06-01">2026-06-01</time></td>
+              <td data-label="Fecha de salida"><time datetime="2026-06-05">2026-06-05</time></td>
+              <td data-label="Id del huésped">1</td>
+              <td data-label="Tipo de pensión">ALOJAMIENTO</td>
+              <td data-label="Estado de la reserva"><span class="badge badge--green">CONFIRMADA</span></td>
+              <td data-label="Número de huéspedes">1</td>
+              <td data-label="Observaciones">Quiere una habitación individual.</td>
+              <td data-label="Acciones">
+                <div class="table-actions">
+                  <a href="#res-1" class="btn btn--secondary btn--sm">Ver</a>
+                  <a href="#res-1" class="btn btn--secondary btn--sm">Editar</a>
+                  <a href="#error-eliminar" class="btn btn--danger-outline btn--sm">Eliminar</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Id de la reserva">3</td>
+              <td data-label="Id de la habitación">4</td>
+              <td data-label="Fecha de entrada"><time datetime="2026-07-01">2026-07-01</time></td>
+              <td data-label="Fecha de salida"><time datetime="2026-07-10">2026-07-10</time></td>
+              <td data-label="Id del huésped">3</td>
+              <td data-label="Tipo de pensión">COMPLETA</td>
+              <td data-label="Estado de la reserva"><span class="badge badge--amber">PENDIENTE</span></td>
+              <td data-label="Número de huéspedes">2</td>
+              <td data-label="Observaciones">Cliente VIP. Quiere check-in posterior.</td>
+              <td data-label="Acciones">
+                <div class="table-actions">
+                  <a href="#res-3" class="btn btn--secondary btn--sm">Ver</a>
+                  <a href="#res-3" class="btn btn--secondary btn--sm">Editar</a>
+                  <a href="#error-eliminar" class="btn btn--danger-outline btn--sm">Eliminar</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Id de la reserva">4</td>
+              <td data-label="Id de la habitación">7</td>
+              <td data-label="Fecha de entrada"><time datetime="2026-06-20">2026-06-20</time></td>
+              <td data-label="Fecha de salida"><time datetime="2026-06-25">2026-06-25</time></td>
+              <td data-label="Id del huésped">4</td>
+              <td data-label="Tipo de pensión">ALOJAMIENTO</td>
+              <td data-label="Estado de la reserva"><span class="badge badge--green">CONFIRMADA</span></td>
+              <td data-label="Número de huéspedes">1</td>
+              <td data-label="Observaciones">Quiere servicio de desayuno en cama</td>
+              <td data-label="Acciones">
+                <div class="table-actions">
+                  <a href="#res-4" class="btn btn--secondary btn--sm">Ver</a>
+                  <a href="#res-4" class="btn btn--secondary btn--sm">Editar</a>
+                  <a href="#error-eliminar" class="btn btn--danger-outline btn--sm">Eliminar</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Id de la reserva">5</td>
+              <td data-label="Id de la habitación">3</td>
+              <td data-label="Fecha de entrada"><time datetime="2026-08-12">2026-08-12</time></td>
+              <td data-label="Fecha de salida"><time datetime="2026-08-19">2026-08-19</time></td>
+              <td data-label="Id del huésped">1</td>
+              <td data-label="Tipo de pensión">MEDIA</td>
+              <td data-label="Estado de la reserva"><span class="badge badge--red">CANCELADA</span></td>
+              <td data-label="Número de huéspedes">2</td>
+              <td data-label="Observaciones">Cancelada por motivos personales.</td>
+              <td data-label="Acciones">
+                <div class="table-actions">
+                  <a href="#res-5" class="btn btn--secondary btn--sm">Ver</a>
+                  <a href="#res-5" class="btn btn--secondary btn--sm">Editar</a>
+                  <a href="#error-eliminar" class="btn btn--danger-outline btn--sm">Eliminar</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="page-footer-actions">
+        <a href="menu.html" class="btn btn--secondary">Volver al menú principal</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">Hotel Fundaula &middot; Sistema de Gestión Hotelera</footer>
+</body>
+</html>

@@ -1,147 +1,244 @@
-<!DOCTYPE html> 
-<html lang="es"> 
-<head> 
-  <meta charset="UTF-8"> 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Адаптация под мобильные экраны -->
-  <title>Incidencias - Hotel Fundaula</title> <!-- Заголовок вкладки браузера (скриншот №4) -->
-  <link rel="stylesheet" href="styles.css"> <!-- Подключаем общий файл стилей -->
-</head> 
-<body> 
-  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a> <!-- Скрытая ссылка для перехода с клавиатуры к main -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Incidencias - Hotel Fundaula</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .subpage { display: none; }
+    .subpage:target { display: block; }
+    .subpage:target ~ .subpage-default { display: none; }
+  </style>
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
 
-  <header class="site-header"> <!-- Семантическая шапка сайта -->
-    <div class="header-container"> <!-- Flex-контейнер шапки -->
-      <a href="menu.html" class="brand"> <!-- Ссылка-логотип в главное меню -->
-        <svg class="brand__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"> <!-- Иконка отеля -->
-          <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4"/> <!-- Контур здания -->
-        </svg> <!-- Конец иконки -->
-        <span>HOTEL FUNDAULA</span> <!-- Название отеля -->
-      </a> <!-- Конец блока логотипа -->
-      <nav class="main-nav" aria-label="Navegación principal"> <!-- Панель навигации -->
-        <ul class="main-nav__list"> <!-- Список ссылок -->
-          <li><a href="habitaciones.html" class="main-nav__link">Habitaciones</a></li> <!-- Номера -->
-          <li><a href="huespedes.html" class="main-nav__link">Huéspedes</a></li> <!-- Гости -->
-          <li><a href="incidencias.html" class="main-nav__link main-nav__link--active" aria-current="page">Incidencias</a></li> <!-- Текущая активная вкладка -->
-          <li><a href="reservas.html" class="main-nav__link">Reservas</a></li> <!-- Бронирования -->
-        </ul> <!-- Конец списка -->
-      </nav> <!-- Конец навигации -->
-      <div class="user-bar"> <!-- Блок пользователя -->
-        <span class="user-bar__info"><strong>daniH</strong></span> <!-- Текущий пользователь -->
-        <a href="index.html" class="btn btn--outline-light">Cerrar sesión</a> <!-- Выход -->
-      </div> <!-- Конец user-bar -->
-    </div> <!-- Конец контейнера шапки -->
-  </header> <!-- Конец шапки -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="menu.html" class="brand">
+        <svg class="brand__icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/>
+        </svg>
+        <span>HOTEL FUNDAULA</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="main-nav__list">
+          <li><a href="habitaciones.html" class="main-nav__link">Habitaciones</a></li>
+          <li><a href="huespedes.html" class="main-nav__link">Huéspedes</a></li>
+          <li><a href="incidencias.html" class="main-nav__link main-nav__link--active" aria-current="page">Incidencias</a></li>
+          <li><a href="reservas.html" class="main-nav__link">Reservas</a></li>
+        </ul>
+      </nav>
+      <div class="user-bar">
+        <span class="user-bar__info"><strong>daniH</strong></span>
+        <a href="index.html" class="btn btn--outline-light">Cerrar sesión</a>
+      </div>
+    </div>
+  </header>
 
-  <main id="contenido-principal" class="main-content"> <!-- Основной контент -->
-    <div class="page-header"> <!-- Верхняя строка раздела -->
-      <h1 class="page-title">Lista de Incidencias</h1> <!-- Заголовок страницы (скриншот №4) -->
-      <a href="nueva-incidencia.html" class="btn btn--accent">+ Nueva incidencia</a> <!-- Кнопка создания нового инцидента -->
-    </div> <!-- Конец page-header -->
+  <main id="contenido-principal" class="main-content">
 
-    <div class="table-wrapper"> <!-- Карточка-обёртка таблицы -->
-      <table class="data-table"> <!-- Таблица инцидентов -->
-        <thead> <!-- Шапка таблицы -->
-          <tr> <!-- Строка заголовков -->
-            <th scope="col">ID de la incidencia</th> <!-- Столбец ID инцидента -->
-            <th scope="col">Número de la Habitación</th> <!-- Столбец номера комнаты -->
-            <th scope="col">Estado de la incidencia</th> <!-- Столбец статуса -->
-            <th scope="col">Prioridad de la incidencia</th> <!-- Столбец приоритета -->
-            <th scope="col">Descripción de la incidencia</th> <!-- Столбец описания -->
-            <th scope="col">Fecha apertura</th> <!-- Столбец даты открытия -->
-            <th scope="col">Fecha cierre</th> <!-- Столбец даты закрытия -->
-            <th scope="col">Acciones</th> <!-- Столбец кнопок действий -->
-          </tr> <!-- Конец строки заголовков -->
-        </thead> <!-- Конец шапки таблицы -->
-        <tbody> <!-- Строки данных (все 5 записей со скриншота №4) -->
-          <tr> <!-- Инцидент №1 -->
-            <td data-label="ID de la incidencia">1</td> <!-- ID инцидента -->
-            <td data-label="Número de la Habitación">101</td> <!-- Номер комнаты -->
-            <td data-label="Estado de la incidencia"><span class="badge badge--red">ABIERTA</span></td> <!-- Красный бейдж: открыт -->
-            <td data-label="Prioridad de la incidencia"><span class="badge badge--red">ALTA</span></td> <!-- Красный бейдж: высокий приоритет -->
-            <td data-label="Descripción de la incidencia">Fuga de agua grave en el baño</td> <!-- Описание поломки -->
-            <td data-label="Fecha apertura"><time datetime="2026-05-19">2026-05-19</time></td> <!-- Дата открытия -->
-            <td data-label="Fecha cierre"><time datetime="2026-05-20">2026-05-20</time></td> <!-- Дата закрытия -->
-            <td data-label="Acciones"> <!-- Ячейка кнопок -->
-              <div class="table-actions"> <!-- Flex-контейнер кнопок -->
-                <a href="nueva-incidencia.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
-                <a href="nueva-incidencia.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
-                <a href="#incidencias" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
-              </div> <!-- Конец table-actions -->
-            </td> <!-- Конец ячейки действий -->
-          </tr> <!-- Конец строки №1 -->
-          <tr> <!-- Инцидент №2 -->
-            <td data-label="ID de la incidencia">2</td> <!-- ID -->
-            <td data-label="Número de la Habitación">102</td> <!-- Комната -->
-            <td data-label="Estado de la incidencia"><span class="badge badge--amber">EN_CURSO</span></td> <!-- Янтарный бейдж: в работе -->
-            <td data-label="Prioridad de la incidencia"><span class="badge badge--amber">MEDIA</span></td> <!-- Янтарный бейдж: средний приоритет -->
-            <td data-label="Descripción de la incidencia">El aire acondicionado no enfría lo suficiente</td> <!-- Описание -->
-            <td data-label="Fecha apertura"><time datetime="2026-05-19">2026-05-19</time></td> <!-- Дата открытия -->
-            <td data-label="Fecha cierre"><time datetime="2026-05-20">2026-05-20</time></td> <!-- Дата закрытия -->
-            <td data-label="Acciones"> <!-- Ячейка кнопок -->
-              <div class="table-actions"> <!-- Обёртка кнопок -->
-                <a href="nueva-incidencia.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
-                <a href="nueva-incidencia.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
-                <a href="#incidencias" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
-              </div> <!-- Конец table-actions -->
-            </td> <!-- Конец ячейки действий -->
-          </tr> <!-- Конец строки №2 -->
-          <tr> <!-- Инцидент №3 -->
-            <td data-label="ID de la incidencia">3</td> <!-- ID -->
-            <td data-label="Número de la Habitación">103</td> <!-- Комната -->
-            <td data-label="Estado de la incidencia"><span class="badge badge--gray">CERRADA</span></td> <!-- Серый бейдж: закрыт -->
-            <td data-label="Prioridad de la incidencia"><span class="badge badge--blue">BAJA</span></td> <!-- Синий бейдж: низкий приоритет -->
-            <td data-label="Descripción de la incidencia">Bombilla de la mesita de noche fundida y cambiada</td> <!-- Описание -->
-            <td data-label="Fecha apertura"><time datetime="2026-05-18">2026-05-18</time></td> <!-- Дата открытия -->
-            <td data-label="Fecha cierre"><time datetime="2026-05-22">2026-05-22</time></td> <!-- Дата закрытия -->
-            <td data-label="Acciones"> <!-- Ячейка кнопок -->
-              <div class="table-actions"> <!-- Обёртка кнопок -->
-                <a href="nueva-incidencia.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
-                <a href="nueva-incidencia.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
-                <a href="#incidencias" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
-              </div> <!-- Конец table-actions -->
-            </td> <!-- Конец ячейки действий -->
-          </tr> <!-- Конец строки №3 -->
-          <tr> <!-- Инцидент №4 -->
-            <td data-label="ID de la incidencia">4</td> <!-- ID -->
-            <td data-label="Número de la Habitación">201</td> <!-- Комната -->
-            <td data-label="Estado de la incidencia"><span class="badge badge--red">ABIERTA</span></td> <!-- Красный бейдж: открыт -->
-            <td data-label="Prioridad de la incidencia"><span class="badge badge--blue">BAJA</span></td> <!-- Синий бейдж: низкий приоритет -->
-            <td data-label="Descripción de la incidencia">Clavo suelto en cuadro habitación</td> <!-- Описание -->
-            <td data-label="Fecha apertura"><time datetime="2026-05-18">2026-05-18</time></td> <!-- Дата открытия -->
-            <td data-label="Fecha cierre"><time datetime="2026-05-22">2026-05-22</time></td> <!-- Дата закрытия -->
-            <td data-label="Acciones"> <!-- Ячейка кнопок -->
-              <div class="table-actions"> <!-- Обёртка кнопок -->
-                <a href="nueva-incidencia.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
-                <a href="nueva-incidencia.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
-                <a href="#incidencias" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
-              </div> <!-- Конец table-actions -->
-            </td> <!-- Конец ячейки действий -->
-          </tr> <!-- Конец строки №4 -->
-          <tr> <!-- Инцидент №6 -->
-            <td data-label="ID de la incidencia">6</td> <!-- ID -->
-            <td data-label="Número de la Habitación">201</td> <!-- Комната -->
-            <td data-label="Estado de la incidencia"><span class="badge badge--gray">CERRADA</span></td> <!-- Серый бейдж: закрыт -->
-            <td data-label="Prioridad de la incidencia"><span class="badge badge--amber">MEDIA</span></td> <!-- Янтарный бейдж: средний приоритет -->
-            <td data-label="Descripción de la incidencia">asdasdasdasd</td> <!-- Тестовая запись со скриншота №4 -->
-            <td data-label="Fecha apertura"><time datetime="2020-12-30">2020-12-30</time></td> <!-- Дата открытия -->
-            <td data-label="Fecha cierre">&mdash;</td> <!-- &mdash; ставит красивое длинное тире «—» вместо пустой ячейки (как на скрине №4) -->
-            <td data-label="Acciones"> <!-- Ячейка кнопок -->
-              <div class="table-actions"> <!-- Обёртка кнопок -->
-                <a href="nueva-incidencia.html" class="btn btn--secondary btn--sm">Ver</a> <!-- Просмотр -->
-                <a href="nueva-incidencia.html" class="btn btn--secondary btn--sm">Editar</a> <!-- Редактирование -->
-                <a href="#incidencias" class="btn btn--danger-outline btn--sm">Eliminar</a> <!-- Удаление -->
-              </div> <!-- Конец table-actions -->
-            </td> <!-- Конец ячейки действий -->
-          </tr> <!-- Конец строки №6 -->
-        </tbody> <!-- Конец тела таблицы -->
-      </table> <!-- Конец таблицы -->
-    </div> <!-- Конец table-wrapper -->
+    <!-- ===== ИНЦИДЕНТ #1 ===== -->
+    <section id="inc-1" class="subpage">
+      <div class="form-card">
+        <div class="page-header"><div><h1 class="page-title">Formulario Incidencia</h1><p class="page-subtitle">Incidencia #1 &mdash; Habitación 101</p></div></div>
+        <form action="incidencias.html" method="get" class="form-grid">
+          <div class="form-group"><label for="hab-1" class="form-label">Número de la habitación:</label><select id="hab-1" class="form-control"><option selected>101</option><option>102</option><option>103</option><option>201</option><option>202</option><option>203</option><option>301</option></select></div>
+          <div class="form-group"><label for="est-1" class="form-label">Estado de la incidencia:</label><select id="est-1" class="form-control"><option selected>abierta</option><option>en_curso</option><option>cerrada</option></select></div>
+          <div class="form-group"><label for="pri-1" class="form-label">Prioridad de la incidencia:</label><select id="pri-1" class="form-control"><option>baja</option><option>media</option><option selected>alta</option></select></div>
+          <div class="form-group form-group--full"><label for="desc-1" class="form-label">Descripción de la incidencia:</label><input type="text" id="desc-1" class="form-control" value="Fuga de agua grave en el baño"></div>
+          <div class="form-group"><label for="fa-1" class="form-label">Fecha apertura:</label><input type="date" id="fa-1" class="form-control" value="2026-05-19"></div>
+          <div class="form-group"><label for="fc-1" class="form-label">Fecha cierre:</label><input type="date" id="fc-1" class="form-control" value="2026-05-20"></div>
+          <div class="form-actions form-group--full"><a href="#" class="btn btn--secondary">Volver</a><button type="submit" class="btn btn--primary">Guardar</button></div>
+        </form>
+      </div>
+    </section>
 
-    <div class="page-footer-actions"> <!-- Нижний блок кнопок -->
-      <a href="menu.html" class="btn btn--secondary">Volver al menú principal</a> <!-- Возврат в главное меню -->
-    </div> <!-- Конец page-footer-actions -->
-  </main> <!-- Конец основного контента -->
+    <!-- ===== ИНЦИДЕНТ #2 ===== -->
+    <section id="inc-2" class="subpage">
+      <div class="form-card">
+        <div class="page-header"><div><h1 class="page-title">Formulario Incidencia</h1><p class="page-subtitle">Incidencia #2 &mdash; Habitación 102</p></div></div>
+        <form action="incidencias.html" method="get" class="form-grid">
+          <div class="form-group"><label for="hab-2" class="form-label">Número de la habitación:</label><select id="hab-2" class="form-control"><option>101</option><option selected>102</option><option>103</option><option>201</option><option>202</option><option>203</option><option>301</option></select></div>
+          <div class="form-group"><label for="est-2" class="form-label">Estado de la incidencia:</label><select id="est-2" class="form-control"><option>abierta</option><option selected>en_curso</option><option>cerrada</option></select></div>
+          <div class="form-group"><label for="pri-2" class="form-label">Prioridad de la incidencia:</label><select id="pri-2" class="form-control"><option>baja</option><option selected>media</option><option>alta</option></select></div>
+          <div class="form-group form-group--full"><label for="desc-2" class="form-label">Descripción de la incidencia:</label><input type="text" id="desc-2" class="form-control" value="El aire acondicionado no enfría lo suficiente"></div>
+          <div class="form-group"><label for="fa-2" class="form-label">Fecha apertura:</label><input type="date" id="fa-2" class="form-control" value="2026-05-19"></div>
+          <div class="form-group"><label for="fc-2" class="form-label">Fecha cierre:</label><input type="date" id="fc-2" class="form-control" value="2026-05-20"></div>
+          <div class="form-actions form-group--full"><a href="#" class="btn btn--secondary">Volver</a><button type="submit" class="btn btn--primary">Guardar</button></div>
+        </form>
+      </div>
+    </section>
 
-  <footer class="site-footer">Hotel Fundaula &middot; Sistema de Gestión Hotelera</footer> <!-- Подвал сайта -->
-</body> 
-</html> 
+    <!-- ===== ИНЦИДЕНТ #3 ===== -->
+    <section id="inc-3" class="subpage">
+      <div class="form-card">
+        <div class="page-header"><div><h1 class="page-title">Formulario Incidencia</h1><p class="page-subtitle">Incidencia #3 &mdash; Habitación 103</p></div></div>
+        <form action="incidencias.html" method="get" class="form-grid">
+          <div class="form-group"><label for="hab-3" class="form-label">Número de la habitación:</label><select id="hab-3" class="form-control"><option>101</option><option>102</option><option selected>103</option><option>201</option><option>202</option><option>203</option><option>301</option></select></div>
+          <div class="form-group"><label for="est-3" class="form-label">Estado de la incidencia:</label><select id="est-3" class="form-control"><option>abierta</option><option>en_curso</option><option selected>cerrada</option></select></div>
+          <div class="form-group"><label for="pri-3" class="form-label">Prioridad de la incidencia:</label><select id="pri-3" class="form-control"><option selected>baja</option><option>media</option><option>alta</option></select></div>
+          <div class="form-group form-group--full"><label for="desc-3" class="form-label">Descripción de la incidencia:</label><input type="text" id="desc-3" class="form-control" value="Bombilla de la mesita de noche fundida y cambiada"></div>
+          <div class="form-group"><label for="fa-3" class="form-label">Fecha apertura:</label><input type="date" id="fa-3" class="form-control" value="2026-05-18"></div>
+          <div class="form-group"><label for="fc-3" class="form-label">Fecha cierre:</label><input type="date" id="fc-3" class="form-control" value="2026-05-22"></div>
+          <div class="form-actions form-group--full"><a href="#" class="btn btn--secondary">Volver</a><button type="submit" class="btn btn--primary">Guardar</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== ИНЦИДЕНТ #4 ===== -->
+    <section id="inc-4" class="subpage">
+      <div class="form-card">
+        <div class="page-header"><div><h1 class="page-title">Formulario Incidencia</h1><p class="page-subtitle">Incidencia #4 &mdash; Habitación 201</p></div></div>
+        <form action="incidencias.html" method="get" class="form-grid">
+          <div class="form-group"><label for="hab-4" class="form-label">Número de la habitación:</label><select id="hab-4" class="form-control"><option>101</option><option>102</option><option>103</option><option selected>201</option><option>202</option><option>203</option><option>301</option></select></div>
+          <div class="form-group"><label for="est-4" class="form-label">Estado de la incidencia:</label><select id="est-4" class="form-control"><option selected>abierta</option><option>en_curso</option><option>cerrada</option></select></div>
+          <div class="form-group"><label for="pri-4" class="form-label">Prioridad de la incidencia:</label><select id="pri-4" class="form-control"><option selected>baja</option><option>media</option><option>alta</option></select></div>
+          <div class="form-group form-group--full"><label for="desc-4" class="form-label">Descripción de la incidencia:</label><input type="text" id="desc-4" class="form-control" value="Clavo suelto en cuadro habitación"></div>
+          <div class="form-group"><label for="fa-4" class="form-label">Fecha apertura:</label><input type="date" id="fa-4" class="form-control" value="2026-05-18"></div>
+          <div class="form-group"><label for="fc-4" class="form-label">Fecha cierre:</label><input type="date" id="fc-4" class="form-control" value="2026-05-22"></div>
+          <div class="form-actions form-group--full"><a href="#" class="btn btn--secondary">Volver</a><button type="submit" class="btn btn--primary">Guardar</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== ИНЦИДЕНТ #6 ===== -->
+    <section id="inc-6" class="subpage">
+      <div class="form-card">
+        <div class="page-header"><div><h1 class="page-title">Formulario Incidencia</h1><p class="page-subtitle">Incidencia #6 &mdash; Habitación 201</p></div></div>
+        <form action="incidencias.html" method="get" class="form-grid">
+          <div class="form-group"><label for="hab-6" class="form-label">Número de la habitación:</label><select id="hab-6" class="form-control"><option>101</option><option>102</option><option>103</option><option selected>201</option><option>202</option><option>203</option><option>301</option></select></div>
+          <div class="form-group"><label for="est-6" class="form-label">Estado de la incidencia:</label><select id="est-6" class="form-control"><option>abierta</option><option>en_curso</option><option selected>cerrada</option></select></div>
+          <div class="form-group"><label for="pri-6" class="form-label">Prioridad de la incidencia:</label><select id="pri-6" class="form-control"><option>baja</option><option selected>media</option><option>alta</option></select></div>
+          <div class="form-group form-group--full"><label for="desc-6" class="form-label">Descripción de la incidencia:</label><input type="text" id="desc-6" class="form-control" value="asdasdasdasd"></div>
+          <div class="form-group"><label for="fa-6" class="form-label">Fecha apertura:</label><input type="date" id="fa-6" class="form-control" value="2020-12-30"></div>
+          <div class="form-group"><label for="fc-6" class="form-label">Fecha cierre:</label><input type="date" id="fc-6" class="form-control"></div>
+          <div class="form-actions form-group--full"><a href="#" class="btn btn--secondary">Volver</a><button type="submit" class="btn btn--primary">Guardar</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== ОСНОВНАЯ ТАБЛИЦА ИНЦИДЕНТОВ ===== -->
+    <section class="subpage-default">
+      <div class="page-header">
+        <h1 class="page-title">Lista de Incidencias</h1>
+        <a href="nueva-incidencia.html" class="btn btn--accent">+ Nueva incidencia</a>
+      </div>
+
+      <div id="error-eliminar" class="alert alert--error alert--target" role="alert">
+        <div class="alert__content">
+          <span>Error al eliminar: no se puede eliminar la incidencia mientras esté registrada en el historial de la habitación.</span>
+        </div>
+        <a href="#" class="alert__close" aria-label="Cerrar error">&times;</a>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">ID de la incidencia</th>
+              <th scope="col">Número de la Habitación</th>
+              <th scope="col">Estado de la incidencia</th>
+              <th scope="col">Prioridad de la incidencia</th>
+              <th scope="col">Descripción de la incidencia</th>
+              <th scope="col">Fecha apertura</th>
+              <th scope="col">Fecha cierre</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="ID de la incidencia">1</td>
+              <td data-label="Número de la Habitación">101</td>
+              <td data-label="Estado de la incidencia"><span class="badge badge--red">ABIERTA</span></td>
+              <td data-label="Prioridad de la incidencia"><span class="badge badge--red">ALTA</span></td>
+              <td data-label="Descripción de la incidencia">Fuga de agua grave en el baño</td>
+              <td data-label="Fecha apertura"><time datetime="2026-05-19">2026-05-19</time></td>
+              <td data-label="Fecha cierre"><time datetime="2026-05-20">2026-05-20</time></td>
+              <td data-label="Acciones">
+                <div class="table-actions">
+                  <a href="#inc-1" class="btn btn--secondary btn--sm">Ver</a>
+                  <a href="#inc-1" class="btn btn--secondary btn--sm">Editar</a>
+                  <a href="#error-eliminar" class="btn btn--danger-outline btn--sm">Eliminar</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="ID de la incidencia">2</td>
+              <td data-label="Número de la Habitación">102</td>
+              <td data-label="Estado de la incidencia"><span class="badge badge--amber">EN_CURSO</span></td>
+              <td data-label="Prioridad de la incidencia"><span class="badge badge--amber">MEDIA</span></td>
+              <td data-label="Descripción de la incidencia">El aire acondicionado no enfría lo suficiente</td>
+              <td data-label="Fecha apertura"><time datetime="2026-05-19">2026-05-19</time></td>
+              <td data-label="Fecha cierre"><time datetime="2026-05-20">2026-05-20</time></td>
+              <td data-label="Acciones">
+                <div class="table-actions">
+                  <a href="#inc-2" class="btn btn--secondary btn--sm">Ver</a>
+                  <a href="#inc-2" class="btn btn--secondary btn--sm">Editar</a>
+                  <a href="#error-eliminar" class="btn btn--danger-outline btn--sm">Eliminar</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="ID de la incidencia">3</td>
+              <td data-label="Número de la Habitación">103</td>
+              <td data-label="Estado de la incidencia"><span class="badge badge--gray">CERRADA</span></td>
+              <td data-label="Prioridad de la incidencia"><span class="badge badge--blue">BAJA</span></td>
+              <td data-label="Descripción de la incidencia">Bombilla de la mesita de noche fundida y cambiada</td>
+              <td data-label="Fecha apertura"><time datetime="2026-05-18">2026-05-18</time></td>
+              <td data-label="Fecha cierre"><time datetime="2026-05-22">2026-05-22</time></td>
+              <td data-label="Acciones">
+                <div class="table-actions">
+                  <a href="#inc-3" class="btn btn--secondary btn--sm">Ver</a>
+                  <a href="#inc-3" class="btn btn--secondary btn--sm">Editar</a>
+                  <a href="#error-eliminar" class="btn btn--danger-outline btn--sm">Eliminar</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="ID de la incidencia">4</td>
+              <td data-label="Número de la Habitación">201</td>
+              <td data-label="Estado de la incidencia"><span class="badge badge--red">ABIERTA</span></td>
+              <td data-label="Prioridad de la incidencia"><span class="badge badge--blue">BAJA</span></td>
+              <td data-label="Descripción de la incidencia">Clavo suelto en cuadro habitación</td>
+              <td data-label="Fecha apertura"><time datetime="2026-05-18">2026-05-18</time></td>
+              <td data-label="Fecha cierre"><time datetime="2026-05-22">2026-05-22</time></td>
+              <td data-label="Acciones">
+                <div class="table-actions">
+                  <a href="#inc-4" class="btn btn--secondary btn--sm">Ver</a>
+                  <a href="#inc-4" class="btn btn--secondary btn--sm">Editar</a>
+                  <a href="#error-eliminar" class="btn btn--danger-outline btn--sm">Eliminar</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="ID de la incidencia">6</td>
+              <td data-label="Número de la Habitación">201</td>
+              <td data-label="Estado de la incidencia"><span class="badge badge--gray">CERRADA</span></td>
+              <td data-label="Prioridad de la incidencia"><span class="badge badge--amber">MEDIA</span></td>
+              <td data-label="Descripción de la incidencia">asdasdasdasd</td>
+              <td data-label="Fecha apertura"><time datetime="2020-12-30">2020-12-30</time></td>
+              <td data-label="Fecha cierre">&mdash;</td>
+              <td data-label="Acciones">
+                <div class="table-actions">
+                  <a href="#inc-6" class="btn btn--secondary btn--sm">Ver</a>
+                  <a href="#inc-6" class="btn btn--secondary btn--sm">Editar</a>
+                  <a href="#error-eliminar" class="btn btn--danger-outline btn--sm">Eliminar</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="page-footer-actions">
+        <a href="menu.html" class="btn btn--secondary">Volver al menú principal</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">Hotel Fundaula &middot; Sistema de Gestión Hotelera</footer>
+</body>
+</html>
