@@ -465,46 +465,100 @@ body {                                            /* Стили для всей 
   color: var(--color-text-muted);                 /* Серый цвет текста */
 }
 
-@media (max-width: 900px) {                       /* Правила, которые включаются, когда ширина экрана 900px или меньше */
-  .data-table thead {                             /* Скрывает шапку таблицы визуально... */
-    position: absolute;                           /* ...вырывает её из потока... */
-    width: 1px;                                   /* ...сжимает ширину до 1 пикселя... */
-    height: 1px;                                  /* ...и высоту до 1 пикселя... */
-    overflow: hidden;                             /* ...обрезает всё, что не влезло в 1px... */
-    clip: rect(0, 0, 0, 0);                       /* ...вырезает видимую область в 0 (но программы для незрячих её всё равно читают!) */
+@media (max-width: 900px) {
+  .data-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
   }
 
-  .data-table,                                    /* Таблица, tbody, строка tr и ячейка td... */
+  .data-table,
   .data-table tbody,
   .data-table tr,
   .data-table td {
-    display: block;                               /* ...перестают быть табличными и становятся обычными блоками друг под другом */
-    width: 100%;                                  /* ...растягиваются на 100% ширины карточки */
+    display: block;
+    width: 100%;
   }
 
-  .data-table tr {                                /* Каждая бывшая строка теперь выглядит как отдельная карточка */
-    border-bottom: 2px solid var(--color-border); /* Толстая серая граница между карточками */
-    padding: 0.85rem 0;                           /* Отступы сверху и снизу карточки */
+  .data-table tr {
+    margin-bottom: 1.25rem;
+    padding: 0.7rem 0;
+    background-color: #ffffff;
+    border: 1px solid var(--color-border-light);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
   }
 
-  .data-table td {                                /* Каждая ячейка внутри мобильной карточки */
-    display: flex;                                /* Включает Flexbox: название слева, значение справа */
-    justify-content: space-between;               /* Разносит их по разным краям */
-    align-items: center;                          /* Выравнивает по центру по вертикали */
-    gap: 1rem;                                    /* Зазор, если текст длинный */
-    text-align: right;                            /* Само значение прижимает вправо */
-    padding: 0.65rem 1.15rem;                     /* Отступы строки */
-    border-bottom: 1px solid var(--color-border-light); /* Тонкая линия между полями внутри карточки */
+  .data-table tr:last-child {
+    margin-bottom: 0;
   }
 
-  .data-table td::before {                        /* Создаёт виртуальный блок слева внутри каждой ячейки */
-    content: attr(data-label);                    /* Берёт текст из HTML-атрибута data-label="..." и вставляет его сюда */
-    font-weight: 700;                             /* Делает название столбца жирным */
-    color: var(--color-primary);                  /* Тёмно-синий цвет */
-    text-align: left;                             /* Прижимает название влево */
+  .data-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    min-height: 3.2rem;
+    padding: 0.9rem 1.2rem;
+    text-align: right;
+    line-height: 1.4;
+    border-bottom: 1px solid var(--color-border-light);
   }
 
-  .data-table td:last-child { border-bottom: none; } /* У последней строчки внутри карточки убирает нижнюю линию */
+  .data-table td::before {
+    content: attr(data-label);
+    flex: 0 0 45%;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-align: left;
+  }
+
+  .data-table td:last-child {
+    border-bottom: none;
+  }
+}
+
+ .data-table tr {
+  display: block;
+  width: 100%;
+  margin-bottom: 1.25rem;
+  padding: 0.7rem 0;
+  background-color: #ffffff;
+  border: 1px solid var(--color-border-light);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.data-table tr:last-child {
+  margin-bottom: 0;
+}
+
+.data-table td {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  min-height: 3.2rem;
+  padding: 0.9rem 1.2rem;
+  text-align: right;
+  line-height: 1.4;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.data-table td::before {
+  content: attr(data-label);
+  flex: 0 0 45%;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-align: left;
+}
+
+.data-table td:last-child {
+  border-bottom: none;
 }
 
 @media (max-width: 640px) {                       /* Правила для телефонов (ширина экрана 640px или меньше) */
