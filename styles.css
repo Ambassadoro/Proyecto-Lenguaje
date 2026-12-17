@@ -521,34 +521,6 @@ body {                                            /* Стили для всей 
   }
 }
 
-.data-table tr:last-child {
-  margin-bottom: 0;
-}
-
-.data-table td {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  min-height: 3.2rem;
-  padding: 0.9rem 1.2rem;
-  text-align: right;
-  line-height: 1.4;
-  border-bottom: 1px solid var(--color-border-light);
-}
-
-.data-table td::before {
-  content: attr(data-label);
-  flex: 0 0 45%;
-  font-weight: 700;
-  color: var(--color-primary);
-  text-align: left;
-}
-
-.data-table td:last-child {
-  border-bottom: none;
-}
-
 @media (max-width: 640px) {                       /* Правила для телефонов (ширина экрана 640px или меньше) */
   .form-grid {
     grid-template-columns: 1fr;                   /* Переключает форму из 2 колонок в 1 колонку */
